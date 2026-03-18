@@ -1,0 +1,211 @@
+/* ─── Overlay ─────────────────────────────────────────────────── */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #000;
+  /* exit: curtain rises */
+  transition: transform 1.4s cubic-bezier(0.76, 0, 0.24, 1),
+              opacity  1.4s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.intro--exit {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ─── Radial glow bg ──────────────────────────────────────────── */
+.intro-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 70% at 50% 55%,
+    rgba(0, 255, 136, 0.07) 0%,
+    transparent 70%);
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.intro--glow .intro-bg,
+.intro--exit .intro-bg {
+  opacity: 1;
+}
+
+/* ─── Moving grid ─────────────────────────────────────────────── */
+.intro-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 255, 136, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 136, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: gridDrift 4s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes gridDrift {
+  from { background-position: 0 0; }
+  to   { background-position: 64px 64px; }
+}
+
+/* ─── Content wrapper ─────────────────────────────────────────── */
+.intro-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.intro--in    .intro-content,
+.intro--glow  .intro-content,
+.intro--exit  .intro-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Logo ────────────────────────────────────────────────────── */
+.intro-logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(60px, 11vw, 108px);
+  font-weight: 800;
+  letter-spacing: -3px;
+  line-height: 1;
+  display: flex;
+  align-items: baseline;
+  transition: filter 0.8s ease;
+}
+
+.intro--glow .intro-logo,
+.intro--exit .intro-logo {
+  filter: drop-shadow(0 0 36px rgba(0, 255, 136, 0.45));
+}
+
+.intro-mag {
+  color: #fff;
+  opacity: 0;
+  transform: translateX(-24px);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s,
+              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
+}
+
+.intro-tech {
+  color: #00ff88;
+  opacity: 0;
+  transform: translateX(24px);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.25s,
+              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.25s;
+}
+
+.intro-dot {
+  color: #00ff88;
+  opacity: 0;
+  transform: scale(0) rotate(-15deg);
+  transition: opacity  0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.46s,
+              transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.46s;
+}
+
+.intro--in .intro-mag,
+.intro--glow .intro-mag,
+.intro--exit .intro-mag {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.intro--in .intro-tech,
+.intro--glow .intro-tech,
+.intro--exit .intro-tech {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.intro--in .intro-dot,
+.intro--glow .intro-dot,
+.intro--exit .intro-dot {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+/* ─── Progress bar ────────────────────────────────────────────── */
+.intro-bar {
+  width: 180px;
+  height: 1.5px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.intro-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #00ff88 0%, #00e5ff 100%);
+  border-radius: 2px;
+  transition: width 2.2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
+}
+
+.intro--in  .intro-bar-fill,
+.intro--glow .intro-bar-fill,
+.intro--exit .intro-bar-fill {
+  width: 100%;
+}
+
+/* ─── Tagline ─────────────────────────────────────────────────── */
+.intro-tagline {
+  font-size: 11px;
+  font-weight: 500;
+  color: #383838;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.8s ease 0.7s;
+}
+
+.intro--in  .intro-tagline,
+.intro--glow .intro-tagline,
+.intro--exit .intro-tagline {
+  opacity: 1;
+}
+
+/* ─── Corner decorations ──────────────────────────────────────── */
+.intro-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  opacity: 0;
+  transition: opacity 0.5s ease 0.3s;
+}
+
+.intro--in .intro-corner,
+.intro--glow .intro-corner,
+.intro--exit .intro-corner {
+  opacity: 1;
+}
+
+.intro-corner--tl {
+  top: 28px; left: 28px;
+  border-top: 1px solid rgba(0, 255, 136, 0.35);
+  border-left: 1px solid rgba(0, 255, 136, 0.35);
+}
+.intro-corner--tr {
+  top: 28px; right: 28px;
+  border-top: 1px solid rgba(0, 255, 136, 0.35);
+  border-right: 1px solid rgba(0, 255, 136, 0.35);
+}
+.intro-corner--bl {
+  bottom: 28px; left: 28px;
+  border-bottom: 1px solid rgba(0, 255, 136, 0.35);
+  border-left: 1px solid rgba(0, 255, 136, 0.35);
+}
+.intro-corner--br {
+  bottom: 28px; right: 28px;
+  border-bottom: 1px solid rgba(0, 255, 136, 0.35);
+  border-right: 1px solid rgba(0, 255, 136, 0.35);
+}
